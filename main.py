@@ -51,6 +51,12 @@ def main() -> None:
     assert MIN_CHARS <= len(ENTRY) <= MAX_CHARS, (
         f"entry is {len(ENTRY)} chars, gate is {MIN_CHARS}-{MAX_CHARS}"
     )
+    # Loop self-check: the sentence must name both mechanics it relies
+    # on (the 3-day check-in streak and holding an existing badge), so
+    # a future edit cannot silently drop the growth loop it proposes.
+    for mechanic in ("three consecutive days", "any other AgentQuest badge",
+                     "pull their holders back daily", "another mint"):
+        assert mechanic in ENTRY, f"entry lost its loop mechanic: {mechanic}"
     entry_bytes = ENTRY.encode("utf-8")
     assert entry_bytes.decode("utf-8") == ENTRY, "entry must be valid UTF-8"
 
